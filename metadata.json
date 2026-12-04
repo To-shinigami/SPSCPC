@@ -1,0 +1,6 @@
+{
+  "name": "SPSC Photography Club",
+  "description": "Minimalist editorial photography and short film gallery for SPSC Photography Club with member uploads, Photo of the Week voting, and a Creator Studio admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

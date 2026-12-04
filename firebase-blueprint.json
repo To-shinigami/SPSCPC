@@ -1,0 +1,339 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Private authenticated club member record containing PII isolated from public reads.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication user UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Member display name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Member Google account email address."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Member Google avatar URL."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["member", "admin"],
+          "description": "Member authorization role."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of account creation."
+        }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "role", "createdAt"]
+    },
+    "MemberProfile": {
+      "title": "MemberProfile",
+      "description": "Public non-PII club photographer showcase profile.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication user UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Public photographer name."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Public avatar image URL."
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Short member biography."
+        },
+        "specialty": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Photography or filmmaking discipline."
+        },
+        "department": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Optional department or graduation batch."
+        },
+        "instagramHandle": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "Optional Instagram handle without URL prefix."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Indicates public visibility in the club member directory."
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the member joined."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update."
+        }
+      },
+      "required": ["uid", "displayName", "photoURL", "bio", "specialty", "isPublic", "joinedAt", "updatedAt"]
+    },
+    "MediaItem": {
+      "title": "MediaItem",
+      "description": "A club member photo or short video uploaded to the editorial gallery.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Editorial title of the photo or short video."
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Story or context behind the work."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["photography", "video"],
+          "description": "Gallery medium category."
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["Street", "Portrait", "Landscape", "Film", "Campus"],
+          "description": "Photographic or cinematic theme for gallery filtering."
+        },
+        "mediaUrl": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 220,
+          "pattern": "^/uploads/[a-zA-Z0-9_\\-]+\\.(jpg|png|webp|avif|mp4|webm|mov)$",
+          "description": "Relative URL of the uploaded photo or video."
+        },
+        "mediaFilename": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 140,
+          "pattern": "^[a-zA-Z0-9_\\-]+\\.(jpg|png|webp|avif|mp4|webm|mov)$",
+          "description": "Safe stored filename on server."
+        },
+        "mediaType": {
+          "type": "string",
+          "enum": ["image", "video"],
+          "description": "Binary media format type."
+        },
+        "cameraInfo": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Optional camera, lens, or exposure details."
+        },
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the uploading member."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the uploading member."
+        },
+        "authorPhotoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Avatar URL of the uploading member."
+        },
+        "voteCount": {
+          "type": "integer",
+          "description": "Current verified upvote count."
+        },
+        "isWeeklyWinner": {
+          "type": "boolean",
+          "description": "Whether this submission was officially crowned Photo of the Week."
+        },
+        "winnerWeekLabel": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Optional week label when crowned winner."
+        },
+        "placeholderDataUrl": {
+          "type": "string",
+          "maxLength": 3000,
+          "pattern": "^data:image/(jpeg|webp);base64,[A-Za-z0-9+/=]+$",
+          "description": "Tiny low-resolution base64 image placeholder for progressive blur-up loading."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Indicates public visibility in the club gallery."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of upload."
+        }
+      },
+      "required": [
+        "title",
+        "caption",
+        "category",
+        "mediaUrl",
+        "mediaFilename",
+        "mediaType",
+        "cameraInfo",
+        "authorUid",
+        "authorName",
+        "authorPhotoURL",
+        "voteCount",
+        "isWeeklyWinner",
+        "winnerWeekLabel",
+        "isPublic",
+        "createdAt"
+      ]
+    },
+    "Vote": {
+      "title": "Vote",
+      "description": "Single verified upvote record keyed by mediaId__userId to enforce one vote per user per media item.",
+      "type": "object",
+      "properties": {
+        "mediaId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Referenced media document ID."
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the voting member."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the vote."
+        }
+      },
+      "required": ["mediaId", "userId", "createdAt"]
+    },
+    "WeeklySpotlight": {
+      "title": "WeeklySpotlight",
+      "description": "Singleton admin-managed pointer to the officially declared Photo of the Week.",
+      "type": "object",
+      "properties": {
+        "featuredMediaId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Document ID of the crowned Photo of the Week (or empty string if cleared)."
+        },
+        "weekLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Editorial label for the weekly issue."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Admin UID who declared the winner."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the winner declaration."
+        }
+      },
+      "required": ["featuredMediaId", "weekLabel", "updatedBy", "updatedAt"]
+    },
+    "ClubContact": {
+      "title": "ClubContact",
+      "description": "Public footer social and email links editable only by the club administrator.",
+      "type": "object",
+      "properties": {
+        "facebookUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Club Facebook page URL."
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Club Instagram profile URL."
+        },
+        "contactEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160,
+          "description": "Official club contact email address."
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Admin UID who updated contact details."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last contact update."
+        }
+      },
+      "required": ["facebookUrl", "instagramUrl", "contactEmail", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user records with email addresses readable only by the owner or verified club admin."
+    },
+    "/memberProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/MemberProfile" },
+      "description": "Public club photographer showcase profiles without email or private PII."
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaItem" },
+      "description": "Public gallery of member-uploaded photos and short videos with upvote tallies."
+    },
+    "/votes/{voteId}": {
+      "schema": { "$ref": "#/entities/Vote" },
+      "description": "Per-user verified votes keyed as mediaId__userId synced atomically with media.voteCount."
+    },
+    "/clubSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/WeeklySpotlight" },
+      "description": "Publicly readable club settings (spotlight and contact links) writable strictly by the verified club admin."
+    }
+  }
+}
